@@ -332,6 +332,18 @@
     .tg .btn{width:100%}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+  .vip-perks{
+    display:grid;gap:.55rem;
+    margin-block:1rem .2rem;
+    padding:.95rem 1.05rem;
+    border:1px solid rgba(232,201,118,.5);
+    border-radius:16px;
+    background:linear-gradient(180deg,rgba(232,201,118,.16),rgba(232,201,118,.05));
+    text-align:start;
+  }
+  .vip-perk{font-weight:800;font-size:1.02rem;line-height:1.6;color:#f7efd8}
+  .vip-perk b{color:var(--gold);font-size:1.14rem;font-weight:900;letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -486,7 +498,7 @@
 
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v5"/><path d="M12 17.5v.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-        <p><b>مهم:</b> التطبيق بيتنزّل من بره Google Play، فالتثبيت من خارج المتجر محتاج إنك تسمح بالتثبيت من مصدر غير معروف للتطبيق اللي هيفتح الملف (المتصفح أو مدير الملفات). السماح ده بيتطلب مرة واحدة بس، ويمكنك تقفله تاني من إعدادات الأندرويد في أي وقت.</p>
+        <p><b>مهم:</b> التطبيق بيتنزّل من بره Google Play، فالتثبيت من خارج المتجر محتاج إنك تسمح بالتثبيت من مصدر غير معروف للتطبيق اللي هيفتح الملف (المتصفح أو مدير الملفات). السماح ده بيتطلب مرة واحدة بس، ويمكنك تقفله تاني من إعدادات الأندرويد في أي وقت.<br><b>نسخة VIP كمان بتتحمّل من هنا بره Google Play</b> — النسخة العادية هي اللي هتنزل على Google Play بعد ما تخلص.</p>
       </div>
     </div>
   </section>
@@ -498,6 +510,10 @@
         <span class="kicker">VIP</span>
         <h2>اشترك في VIP</h2>
         <p class="vip-copy">مفاتيح وحسابات جاهزة لكل الموديلات — تشغّل أي موديل من غير ما تسجّل في أي خدمة، ومن غير ما تحط مفتاح، ومن غير ما تدور على حصة مجانية.</p>
+        <div class="vip-perks">
+          <div class="vip-perk">احصل على <b>3000</b> توكن Manus يوميًا</div>
+          <div class="vip-perk">احصل على <b>3 مليار</b> توكن مجاني في Muse</div>
+        </div>
         <ul class="vip-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg><span>أكتر من مفتاح وحساب لكل موديل — وتبديل تلقائي لما حصة مفتاح تخلص</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg><span>مفيش تسجيل ولا مفاتيح تحطها بنفسك</span></li>
