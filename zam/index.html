@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>ربط ZAM وGO~FREE</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background:#101820; color:#eaf4fb }
+    * { box-sizing:border-box }
+    body { margin:0; line-height:1.7 }
+    main { max-width:50rem; margin:auto; padding:clamp(1rem,5vw,3rem) }
+    h1 { margin:0; font-size:clamp(1.6rem,5vw,2.6rem) }
+    h2 { margin:0; font-size:1.12rem }
+    header { padding:1rem 1.25rem; background:#ecd183; color:#14222c; border-radius:1rem }
+    .routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin:1rem 0 }
+    section { background:#172631; border:1px solid #355163; border-radius:1rem; padding:1rem 1.25rem }
+    p { margin:.5rem 0 .75rem }
+    label { display:block; margin-block:.5rem }
+    input { width:100%; background:#101820; border:1px solid #637e8f; border-radius:.55rem; padding:.7rem; color:inherit; font:inherit }
+    a { color:#98e8d4; text-underline-offset:.2em }
+    button { border:0; border-radius:.55rem; background:#a0e9d5; color:#10252b; padding:.65rem 1rem; font:inherit; font-weight:700; cursor:pointer; margin-block-start:.7rem }
+    :focus-visible { outline:3px solid #f4d98e; outline-offset:3px }
+    .hint { color:#c3d5e0; font-size:.94rem }
+    [role=status]:empty { margin:0 }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>ربط <bdi>ZAM</bdi> و<bdi>GO~FREE</bdi></h1></header>
+  <div class="routes">
+    <section aria-labelledby="local">
+      <h2 id="local">الاتصال المحلي</h2>
+      <p>وصّل الكمبيوتر والهاتف بنفس شبكة واي فاي. من ZAM على الكمبيوتر، افتح صفحة الربط وأنشئ رمز QR جديدًا. من قسم ZAM في GO~FREE، اختر «إعادة مسح QR» وحدد الاتصال المحلي.</p>
+      <a href="http://127.0.0.1:8765/#gofree">افتح ZAM على هذا الكمبيوتر</a>
+    </section>
+    <section aria-labelledby="cloud">
+      <h2 id="cloud">الاتصال السحابي</h2>
+      <p>يحتاج ZAM إلى عنوان HTTPS عام متصل ببوابة الربط. بعد إعداد العنوان في ZAM، أنشئ رمز QR جديدًا واختر الاتصال السحابي في GO~FREE.</p>
+      <p class="hint">هذه الصفحة ترشدك للاقتران. حالة الاتصال والأوامر تظهر في ZAM وGO~FREE بعد الربط.</p>
+    </section>
+  </div>
+  <section aria-labelledby="open">
+    <h2 id="open">فتح رابط الاقتران في تطبيق أندرويد</h2>
+    <form id="pair" autocomplete="off">
+      <label for="link">رابط الاقتران من ZAM</label>
+      <input id="link" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="gofree://zam-pair/…" required aria-describedby="hint">
+      <p class="hint" id="hint">يُمرَّر الرابط إلى تطبيق GO~FREE على هذا الهاتف عند الضغط على الزر. ويمكنك أيضًا لصقه مباشرة داخل قسم ZAM في التطبيق.</p>
+      <button type="submit">فتح في GO~FREE</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<script>
+  const form = document.getElementById('pair');
+  const link = document.getElementById('link');
+  const status = document.getElementById('status');
+  const local = /^gofree:\/\/zam-pair\/v1\/[0-9.]{7,15}\/[0-9a-fA-F]{64}\/[A-Za-z0-9_-]{32}$/;
+  const cloud = /^gofree:\/\/zam-pair\/v2\/(?:-|[0-9.]{7,15})\/(?:-|[0-9a-fA-F]{64})\/[A-Za-z0-9.-]{4,253}\/[A-Za-z0-9_-]{32}$/;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const uri = link.value.trim();
+    if (!local.test(uri) && !cloud.test(uri)) {
+      status.textContent = 'صيغة رابط الاقتران غير صالحة. انسخ رابطًا جديدًا من ZAM.';
+      link.focus();
+      return;
+    }
+    status.textContent = 'إذا لم يفتح التطبيق، الصق الرابط من ZAM مباشرة داخل قسم الربط في GO~FREE.';
+    link.value = '';
+    window.location.assign(uri);
+  });
+  link.addEventListener('input', () => { status.textContent = ''; });
+  window.addEventListener('pagehide', () => { link.value = ''; });
+</script>
+</body>
+</html>
